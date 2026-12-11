@@ -1,0 +1,12 @@
+[
+    {
+        "id": "agendador-tarefas",
+        "nomeProjeto": "Agendador de Tarefas",
+        "descricaoProjeto": "Agendando Tarefas"
+    },
+    {
+        "id": "monitor-vagas",
+        "nomeProjeto": "Monitor de Vagas",
+        "descricaoProjeto": "Monitorando Vagas"
+    }
+]
