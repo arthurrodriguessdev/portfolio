@@ -1,24 +1,39 @@
+import {  createElement, adicionarFilho } from '../scripts/utils.js'
+
 async function getProjetos(){
     const response = await fetch('../data/projects_general.json')
     const data = await response.json()
     if(!data) return
 
     const divTodosProjetos = document.getElementById('todos-projetos')
-    data.forEach(element => {
-        const divCardProjeto = document.createElement('div')
+    data.forEach(projeto => {
+        const divCardProjeto = createElement('div')
         divCardProjeto.classList.add('card-projeto')
 
-        const divOverlayProjeto = document.createElement('div')
-        divOverlayProjeto.classList.add('overlay-projeto')
-        
+        const imagemProjeto = createElement('img')
+        imagemProjeto.src = projeto.imagemCapa
 
-        const divLinksProjeto = document.createElement('div')
+        adicionarFilho(divCardProjeto, imagemProjeto)
+
+        const divOverlayProjeto = createElement('div')
+        divOverlayProjeto.classList.add('overlay-projeto')
+
+        const tituloProjeto = createElement('h3')
+        tituloProjeto.textContent = projeto.nomeProjeto
+
+        const descricaoProjeto = createElement('p')
+        descricaoProjeto.textContent = projeto.descricaoProjeto
+
+        adicionarFilho(divOverlayProjeto, tituloProjeto)
+        adicionarFilho(divOverlayProjeto, descricaoProjeto)
+
+        const divLinksProjeto = createElement('div')
         divLinksProjeto.classList.add('links-projeto')
 
-        divOverlayProjeto.appendChild(divLinksProjeto)
-        divCardProjeto.appendChild(divOverlayProjeto)
+        adicionarFilho(divOverlayProjeto, divLinksProjeto)
+        adicionarFilho(divCardProjeto, divOverlayProjeto)
 
-        console.log(element.descricaoProjeto);
+        adicionarFilho(divTodosProjetos, divCardProjeto)
     });
 
     return data;
