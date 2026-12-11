@@ -10,5 +10,17 @@
         "descricaoProjeto": "Monitorando Vagas",
         "repositorio": "https://github.com/arthurrodriguessdev/monitor-vagas.git",
         "imagemCapa": "data/imagens-capa-projetos/agendador-tarefas.png"
+    },
+    {
+        "nomeProjeto": "Agendador de Tarefas Front-End",
+        "descricaoProjeto": "Agendando Tarefas",
+        "repositorio": "https://github.com/arthurrodriguessdev/agendador-tarefas-front.git",
+        "imagemCapa": "data/imagens-capa-projetos/agendador-tarefas.png"
+    },
+    {
+        "nomeProjeto": "Monitor de Vagas Back-End",
+        "descricaoProjeto": "Monitorando Vagas",
+        "repositorio": "https://github.com/arthurrodriguessdev/monitor-vagas.git",
+        "imagemCapa": "data/imagens-capa-projetos/agendador-tarefas.png"
     }
 ]

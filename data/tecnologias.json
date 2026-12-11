@@ -1,0 +1,115 @@
+[
+    {
+        "id": "front-end",
+        "titulo": "Front-end",
+        "descricao": "Tecnologias que possuo domínio para criar interfaces modernas, criativas e responsivas.",
+        "tecnologias": [
+            {
+                "nome": "HTML",
+                "icone": "html5/html5-original.svg",
+                "descricao": "Estruturo páginas semânticas e acessíveis, com atenção à organização e à indexação."
+            },
+            {
+                "nome": "CSS",
+                "icone": "css3/css3-original.svg",
+                "descricao": "Crio layouts responsivos utilizando Flexbox, Grid, animações e boas práticas."
+            },
+            {
+                "nome": "JavaScript",
+                "icone": "javascript/javascript-original.svg",
+                "descricao": "Desenvolvo interfaces dinâmicas com manipulação do DOM, eventos e consumo de APIs."
+            },
+            {
+                "nome": "TypeScript",
+                "icone": "typescript/typescript-original.svg",
+                "descricao": "Adiciono tipagem ao JavaScript para criar aplicações mais previsíveis e fáceis de manter."
+            },
+            {
+                "nome": "React",
+                "icone": "react/react-original.svg",
+                "descricao": "Construo interfaces reutilizáveis com componentes e estado declarativo."
+            }
+        ]
+    },
+    {
+        "id": "back-end",
+        "titulo": "Back-end",
+        "descricao": "Linguagens que domino para construir o back-end de aplicações robustas e escaláveis.",
+        "tecnologias": [
+            {
+                "nome": "Python",
+                "icone": "python/python-original.svg",
+                "descricao": "Desenvolvo APIs e automações com foco em clareza, produtividade e manutenção."
+            },
+            {
+                "nome": "Java",
+                "icone": "java/java-original.svg",
+                "descricao": "Desenvolvo aplicações orientadas a objetos com foco em robustez e portabilidade."
+            }
+        ]
+    },
+    {
+        "id": "frameworks",
+        "titulo": "Frameworks",
+        "descricao": "Frameworks que utilizo para acelerar o desenvolvimento.",
+        "tecnologias": [
+            {
+                "nome": "Django",
+                "icone": "django/django-plain.svg",
+                "descricao": "Crio aplicações web e APIs com recursos integrados de segurança e produtividade."
+            },
+            {
+                "nome": "DRF",
+                "icone": "djangorest/djangorest-original.svg",
+                "descricao": "Construo APIs REST com serializers, viewsets e autenticação sobre o Django."
+            },
+            {
+                "nome": "Spring Boot",
+                "icone": "spring/spring-original.svg",
+                "descricao": "Construo serviços Java e APIs com configuração simplificada e componentes prontos."
+            }
+        ]
+    },
+    {
+        "id": "ferramentas",
+        "titulo": "Ferramentas",
+        "descricao": "Ferramentas importantes de uso diário no desenvolvimento.",
+        "tecnologias": [
+            {
+                "nome": "Git",
+                "icone": "git/git-original.svg",
+                "descricao": "Versiono projetos e colaboro com equipes usando commits, branches e revisões."
+            },
+            {
+                "nome": "Insomnia",
+                "icone": "insomnia/insomnia-original.svg",
+                "descricao": "Organizo e testo requisições HTTP para validar APIs durante o desenvolvimento."
+            },
+            {
+                "nome": "Figma",
+                "icone": "figma/figma-original.svg",
+                "descricao": "Prototipo interfaces e organizo fluxos de navegação antes da implementação."
+            },
+            {
+                "nome": "Postman",
+                "icone": "postman/postman-original.svg",
+                "descricao": "Valido endpoints, respostas e fluxos de API com coleções de requisições."
+            },
+            {
+                "nome": "Docker",
+                "icone": "docker/docker-original.svg",
+                "descricao": "Empacoto aplicações e dependências em containers reproduzíveis."
+            },
+            {
+                "nome": "SonarQube",
+                "icone": "sonarqube/sonarqube-original.svg",
+                "descricao": "Analiso a qualidade do código para identificar problemas e oportunidades de melhoria."
+            },
+            {
+                "nome": "Kafka",
+                "icone": "apachekafka/apachekafka-original.svg",
+                "descricao": "Integro serviços por meio de eventos e fluxos distribuídos de mensagens."
+            }
+        ]
+    }
+]

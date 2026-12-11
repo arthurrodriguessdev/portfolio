@@ -9,14 +9,27 @@
 
 body{
     padding-top: 40px;
+    background-color: var(--cor-terciaria);
+    color: #fff;
+    line-height: 1.6;
 }
 
 html{
     scroll-behavior: smooth;
 }
 
+::selection{
+    color: var(--cor-terciaria);
+    background-color: var(--cor-primaria);
+}
+
+:focus-visible{
+    outline: 2px solid var(--cor-primaria);
+    outline-offset: 4px;
+}
+
 section{
-    scroll-margin-top: 40px;
+    scroll-margin-top: 56px;
 }
 
 :root{
@@ -28,7 +41,7 @@ section{
     --padding-btn: 8px;
     --transition-hover-btn: all 0.2s ease;
     --background-color-btn-hover: #6779cf;
-    --padding-section: 50px;
+    --padding-section: clamp(32px, 6vw, 50px);
 }
 
 .top-bar{
@@ -212,77 +225,89 @@ section{
 }
 
 .card-projeto{
-    position: relative;
+    display: flex;
+    flex-direction: column;
     width: 100%;
-    height: 240px;
-    max-width: 450px;
+    min-width: 0;
+    height: auto;
     overflow: hidden;
-    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    background: linear-gradient(160deg, #1b2140, #151a32);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .card-projeto img{
     width: 100%;
-    height: 100%;
+    aspect-ratio: 16 / 10;
     object-fit: cover;
     display: block;
-    transition: all 0.3s ease;
+    transition: transform 0.4s ease;
 }
 
-.overlay-projeto{
-    position: absolute;
-    inset: 0;
+.conteudo-projeto{
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 20px;
-    background: rgba(0, 0, 0, 0.886);
-    opacity: 0;
-    transition: 0.3s ease;
-    text-align: center;
+    align-items: flex-start;
+    flex: 1;
+    gap: 12px;
+    min-width: 0;
     padding: 20px;
 }
 
-.overlay-projeto h3{
+.conteudo-projeto h3{
+    color: #fff;
     font-size: 18px;
+    line-height: 1.35;
 }
 
-.overlay-projeto p{
+.conteudo-projeto p{
+    flex: 0 0 auto;
+    max-width: 100%;
+    color: rgba(255, 255, 255, 0.76);
     font-size: 14px;
     line-height: 1.5;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.card-projeto:hover{
+    transform: translateY(-5px);
+    border-color: rgba(131, 152, 255, 0.7);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.32);
 }
 
 .card-projeto:hover img{
     transform: scale(1.05);
 }
 
-.card-projeto:hover{
-    border: 1px solid #fff
-}
-
-.card-projeto:hover .overlay-projeto{
-    opacity: 1;
-}
-
 .links-projeto{
     display: flex;
-    flex-direction: row;
-    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
 }
 
 .links-projeto a{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     text-decoration: none;
     background-color: var(--cor-primaria);
-    padding: 5px;
-    border-radius: 5px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid transparent;
     font-weight: 600;
     color: var(--cor-terciaria);
-    transition: all 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease;
     font-size: 12px;
 }
 
 .links-projeto a:hover{
     background-color: var(--background-color-btn-hover);
+    color: #fff;
 }
 
 /* Sobre Mim */
@@ -340,7 +365,6 @@ section{
 
 /* Tecnologias DENTRO do texto de "Sobre Mim" */
 .texto-sobre-mim span{
-    font-weight: 600px;
     color: var(--cor-primaria);
     font-weight: 600;
 }
@@ -388,39 +412,90 @@ section{
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
-    gap: 40px;
-    justify-content: center;
+    gap: 16px;
+    justify-content: flex-start;
 }
 
 .icone-mais-nome{
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    align-items: center;
     position: relative;
+    display: flex;
+    flex: 0 0 110px;
+    flex-direction: column;
+    width: 110px;
+    height: 120px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #fff;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.icone-mais-nome summary{
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.icone-mais-nome summary::-webkit-details-marker{
+    display: none;
 }
 
 .icone-mais-nome img{
-    height: 50px;
-    width: 50px;
+    width: 48px;
+    height: 48px;
 }
-
-/* Barra vertical (pseudoelemento) entre os ícones de tecnologias */
-/* .icone-mais-nome:not(:last-child)::after{
-    content: "";
-    position: absolute;
-    right: -20px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 2px;
-    height: 80px;
-    background-color: #2d303f;
-} */
 
 .nome-tecnologia{
     font-size: 12px;
-    color: #fff;
+    color: var(--cor-terciaria);
     font-weight: 600;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.overlay-tecnologia{
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    overflow-y: auto;
+    padding: 12px;
+    background: rgba(25, 31, 61, 0.97);
+    color: #fff;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.icone-mais-nome[open]{
+    z-index: 3;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.3);
+}
+
+.icone-mais-nome[open] .overlay-tecnologia{
+    opacity: 1;
+    visibility: visible;
+}
+
+.overlay-tecnologia h3{
+    font-size: 14px;
+    line-height: 1.3;
+}
+
+.overlay-tecnologia p{
+    font-size: 11px;
+    line-height: 1.45;
 }
 
 /* Seção de contatos */
@@ -559,9 +634,11 @@ section{
 }
 
 .todos-cards-projetos{
-    display: flex;
-    flex-direction: column;
-    gap: 35px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 420px));
+    gap: 24px;
+    width: 100%;
+    justify-content: start;
 }
 
 .texto-sobre-mim-adicional-desktop{
@@ -569,10 +646,6 @@ section{
 }
 
 .btn-ver-contatos{
-    display: none;
-}
-
-.overlay-tecnologia{
     display: none;
 }
 
@@ -590,7 +663,7 @@ section{
         --p-size-desk: 24px;
         --p-size-desk-txt-grande: 20px;
 
-        --padding-secoes-desk: 100px 180px;
+        --padding-secoes-desk: clamp(56px, 7vw, 100px) clamp(28px, 10vw, 180px);
     }
 
     .top-bar{
@@ -630,7 +703,7 @@ section{
         justify-content: space-between;
         align-items: center;
         padding: var(--padding-secoes-desk);
-        height: 100vh !important;
+        min-height: calc(100vh - 40px);
     }
 
     .home-content{
@@ -641,9 +714,9 @@ section{
     }
 
     .home h1{
-        font-size: var(--h1-size-desk);
+        font-size: clamp(44px, 5vw, var(--h1-size-desk));
         text-align: start;
-        width: 700px;   
+        width: auto;
     }
 
     .home p{
@@ -664,8 +737,9 @@ section{
     }
 
     .img-home{
-        width: 620px;
-        height: 620px;
+        width: min(42vw, 520px);
+        height: auto;
+        aspect-ratio: 1;
         object-fit: cover;
         border-radius: 20px;
         box-shadow: 0 20px 40px rgba(0, 0, 0, .5);
@@ -742,24 +816,15 @@ section{
     .projetos{
         display: flex;
         flex-direction: column;
+        gap: 36px !important;
     }
 
     .todos-cards-projetos{
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap:40px;
+        gap: 28px;
     }
 
     .card-projeto{
-        position: relative;
-        height: 340px;
-        max-width: 500px;
-        border-radius: 10px;
-        transition: all 0.2s ease;
-    }
-
-    .card-projeto:hover{
-        transform: scale(1.08)
+        height: auto;
     }
 
     /* Todas as seções */
@@ -773,25 +838,26 @@ section{
     }
 
     /* Projetos */
-    .overlay-projeto{
-        gap: 30px;
+    .conteudo-projeto{
+        gap: 14px;
+        padding: 24px;
     }
 
-    .overlay-projeto h3{
-        font-size: 26px;
+    .conteudo-projeto h3{
+        font-size: 20px;
     }
 
-    .overlay-projeto p{
-        font-size: 18px;
+    .conteudo-projeto p{
+        font-size: 15px;
     }
 
     .links-projeto{
-        gap: 25px;
+        margin-top: 8px;
     }
 
     .links-projeto a{
-        padding: 10px;
-        font-size: 18px;
+        padding: 9px 13px;
+        font-size: 14px;
     }
 
     /* Sobre mim */
@@ -828,7 +894,6 @@ section{
     }
 
     .btn-ver-contatos{
-        display: block;
         display: flex;
         flex-direction: row;
         align-items: center;
@@ -842,7 +907,6 @@ section{
         font-size: 18px;
         background-color: var(--cor-primaria);
         border-radius: var(--radius-btn);
-        /* padding: var(--padding-btn); */
         transition: var(--transition-hover-btn);
         width: 260px;
         padding: 15px;
@@ -871,30 +935,6 @@ section{
         box-shadow: 0 12px 30px rgba(0,0,0,.25);
     }
 
-    .overlay-tecnologia{
-        position: absolute;
-        inset: 0;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        text-align: center;
-        padding: 20px;
-        background: var(--cor-secundaria);
-        opacity: 0;
-        transition: .3s;
-    }
-
-    .overlay-tecnologia h3{
-        margin-bottom: 10px;
-        font-size: 1.1rem;
-    }
-
-    .overlay-tecnologia p{
-        font-size: .9rem;
-        line-height: 1.5;
-    }
-
     .card-tecnologias:hover{
         transform: translateY(-2px);
         border: 2px solid var(--cor-primaria);
@@ -903,12 +943,13 @@ section{
 
     .card-icones-tecnologia{
         gap: 50px;
-        justify-content: space-between;
+        justify-content: flex-start;
     }
 
     .icone-mais-nome{
         position: relative;
         display: flex;
+        flex: 0 0 250px;
         flex-direction: column;
         justify-content: center;
         align-items: center;
@@ -916,7 +957,7 @@ section{
         width: 250px;
         height: 250px;
 
-        padding: 60px;
+        padding: 24px;
         border-radius: 12px;
         background: #fff;
 
@@ -927,10 +968,9 @@ section{
         transform: scale(1.1);
     }
 
-    .icone-mais-nome:hover .overlay-tecnologia{
-        opacity: 1;
-        border: solid 1px #fff;
-        border-radius: 12px;
+    .icone-mais-nome summary{
+        width: 100%;
+        gap: 15px;
     }
 
     .icone-mais-nome img{
@@ -944,6 +984,19 @@ section{
         font-size: 18px;
         color: var(--cor-terciaria);
         font-weight: 600;
+    }
+
+    .overlay-tecnologia{
+        padding: 20px;
+    }
+
+    .overlay-tecnologia h3{
+        font-size: 1.1rem;
+    }
+
+    .overlay-tecnologia p{
+        font-size: .9rem;
+        line-height: 1.5;
     }
 
     .titulo-card-tecnologias{
@@ -961,7 +1014,6 @@ section{
     
     .card-contatos{
         flex-direction: row;
-        background: transparent;
         gap: 50px;
         height: 100%;
         max-width: 100%;
@@ -989,7 +1041,6 @@ section{
     }
 
     .card-textos-atributos{
-        display: block;
         display: flex;
         flex-direction: column;
         gap: 10px;

@@ -1,44 +1,60 @@
-import {  createElement, adicionarFilho } from '../scripts/utils.js'
+import { createElement, adicionarFilho } from '../scripts/utils.js'
 
-async function getProjetos(){
-    const response = await fetch('../data/projects_general.json')
-    const data = await response.json()
-    if(!data) return
-
+async function getProjetos() {
     const divTodosProjetos = document.getElementById('todos-projetos')
-    data.forEach(projeto => {
-        const divCardProjeto = createElement('div')
-        divCardProjeto.classList.add('card-projeto')
+    if(!divTodosProjetos) return
 
-        const imagemProjeto = createElement('img')
-        imagemProjeto.src = projeto.imagemCapa
+    try{
+        const response = await fetch('../data/projects_general.json')
+        if(!response.ok) throw new Error(`HTTP ${response.status}`)
 
-        adicionarFilho(divCardProjeto, imagemProjeto)
+        const data = await response.json()
+        data.forEach(projeto => {
+            const divCardProjeto = createElement('div')
+            divCardProjeto.classList.add('card-projeto')
 
-        const divOverlayProjeto = createElement('div')
-        divOverlayProjeto.classList.add('overlay-projeto')
+            const imagemProjeto = createElement('img')
+            imagemProjeto.src = projeto.imagemCapa
+            imagemProjeto.alt = `Capa do projeto ${projeto.nomeProjeto}`
+            imagemProjeto.loading = 'lazy'
+            imagemProjeto.decoding = 'async'
 
-        const tituloProjeto = createElement('h3')
-        tituloProjeto.textContent = projeto.nomeProjeto
+            const conteudoProjeto = createElement('div')
+            conteudoProjeto.classList.add('conteudo-projeto')
 
-        const descricaoProjeto = createElement('p')
-        descricaoProjeto.textContent = projeto.descricaoProjeto
+            const tituloProjeto = createElement('h3')
+            tituloProjeto.textContent = projeto.nomeProjeto
 
-        adicionarFilho(divOverlayProjeto, tituloProjeto)
-        adicionarFilho(divOverlayProjeto, descricaoProjeto)
+            const descricaoProjeto = createElement('p')
+            descricaoProjeto.textContent = projeto.descricaoProjeto
 
-        const divLinksProjeto = createElement('div')
-        divLinksProjeto.classList.add('links-projeto')
+            adicionarFilho(conteudoProjeto, tituloProjeto)
+            adicionarFilho(conteudoProjeto, descricaoProjeto)
 
-        adicionarFilho(divOverlayProjeto, divLinksProjeto)
-        adicionarFilho(divCardProjeto, divOverlayProjeto)
+            if (projeto.repositorio) {
+                const divLinksProjeto = createElement('div')
+                divLinksProjeto.classList.add('links-projeto')
 
-        adicionarFilho(divTodosProjetos, divCardProjeto)
-    });
+                const linkRepositorio = createElement('a')
+                linkRepositorio.href = projeto.repositorio
+                linkRepositorio.target = '_blank'
+                linkRepositorio.textContent = 'Ver repositório'
 
-    return data;
+                adicionarFilho(divLinksProjeto, linkRepositorio)
+                adicionarFilho(conteudoProjeto, divLinksProjeto)
+            }
+
+            adicionarFilho(divCardProjeto, imagemProjeto)
+            adicionarFilho(divCardProjeto, conteudoProjeto)
+            adicionarFilho(divTodosProjetos, divCardProjeto)
+        })
+
+    } catch(error){
+        console.error('Erro ao carregar projetos:', error)
+    }
 }
 
-document.addEventListener("DOMContentLoaded", ()=>{
+document.addEventListener('DOMContentLoaded', () => {
     getProjetos()
+    initializeCursorEffect()
 })
